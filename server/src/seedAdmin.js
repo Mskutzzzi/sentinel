@@ -3,10 +3,15 @@ const bcrypt = require('bcryptjs');
 const db = require('./config/db');
 
 const ADMIN = {
-  name:     process.env.ADMIN_NAME     || 'Michael Kuti Admin',
-  email:    process.env.ADMIN_EMAIL    || 'seunkuti059@gmail.com',
-  password: process.env.ADMIN_PASSWORD || 'Mskuti@016',
+  name:     process.env.ADMIN_NAME,
+  email:    process.env.ADMIN_EMAIL,
+  password: process.env.ADMIN_PASSWORD,
 };
+
+if (!ADMIN.name || !ADMIN.email || !ADMIN.password) {
+  console.error('Error: ADMIN_NAME, ADMIN_EMAIL, and ADMIN_PASSWORD must be set in .env');
+  process.exit(1);
+}
 
 async function seedAdmin() {
   try {

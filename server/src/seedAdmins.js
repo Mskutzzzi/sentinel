@@ -3,10 +3,10 @@ const bcrypt = require('bcryptjs');
 const db = require('./config/db');
 
 const ADMINS = [
-  { name: 'Benjamin Budhram Admin', email: 'budhramb@student.wpunj.edu', password: 'Benb2026' },
-  { name: 'Robert Jones Admin',     email: 'jonesr47@student.wpunj.edu', password: 'Robj2026' },
-  { name: 'Mohammad Khwaja Admin',  email: 'khwajam@student.wpunj.edu',  password: 'Mohammad2026' },
-];
+  { name: process.env.ADMIN2_NAME, email: process.env.ADMIN2_EMAIL, password: process.env.ADMIN2_PASSWORD },
+  { name: process.env.ADMIN3_NAME, email: process.env.ADMIN3_EMAIL, password: process.env.ADMIN3_PASSWORD },
+  { name: process.env.ADMIN4_NAME, email: process.env.ADMIN4_EMAIL, password: process.env.ADMIN4_PASSWORD },
+].filter(a => a.name && a.email && a.password);
 
 async function seedAdmins() {
   try {
